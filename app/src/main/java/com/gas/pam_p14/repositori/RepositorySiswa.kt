@@ -1,6 +1,10 @@
 package com.gas.pam_p14.repositori
 
 import com.gas.pam_p14.modeldata.Siswa
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.tasks.await
+import kotlin.to
+
 interface RepositorySiswa {
     suspend fun getDataSiswa(): List<Siswa>
 
@@ -11,4 +15,10 @@ interface RepositorySiswa {
     suspend fun editSatuSiswa(id: Long, siswa: Siswa)
 
     suspend fun hapusSatuSiswa(id: Long)
+}
+
+class FirebaseRepositorySiswa : RepositorySiswa {
+    private val db = FirebaseFirestore.getInstance()
+    private val collection = db.collection("siswa")
+    
 }
