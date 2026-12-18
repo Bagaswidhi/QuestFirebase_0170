@@ -1,4 +1,10 @@
 package com.gas.pam_p14.view.route
 
-class DestinasiDetail {
+import com.gas.pam_p14.R
+
+object DestinasiDetail : DestinasiNavigasi {
+    override val route = "detail_siswa"
+    override val titleRes = R.string.detail_siswa
+    const val itemIdArg = "idSiswa"
+    val routeWithArgs = "$route/{$itemIdArg}"
 }

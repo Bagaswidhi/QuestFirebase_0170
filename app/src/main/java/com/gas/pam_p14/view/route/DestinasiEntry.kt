@@ -1,4 +1,8 @@
 package com.gas.pam_p14.view.route
 
-class DestinasiEntry {
+import com.gas.pam_p14.R
+
+object DestinasiEntry : DestinasiNavigasi {
+    override val route = "item_entry"
+    override val titleRes = R.string.entry_siswa
 }
