@@ -1,6 +1,11 @@
 package com.gas.pam_p14.viewmodel
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
 import com.gas.pam_p14.modeldata.Siswa
+import com.gas.pam_p14.repositori.RepositorySiswa
+import com.gas.pam_p14.view.route.DestinasiDetail
 
 
 sealed interface StatusUIDetail {
@@ -9,5 +14,18 @@ sealed interface StatusUIDetail {
     object Loading : StatusUIDetail
 }
 
-class DetailViewModel {
-}
+class DetailViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositorySiswa: RepositorySiswa
+) : ViewModel() {
+
+    private val idSiswa: Long =
+        savedStateHandle.get<String>(DestinasiDetail.itemIdArg)?.toLong()
+            ?: error("idSiswa tidak ditemukan di SavedStateHandle")
+
+    var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
+        private set
+
+    init {
+        getSatuSiswa()
+    }
