@@ -3,9 +3,12 @@ package com.gas.pam_p14.viewmodel
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.gas.pam_p14.modeldata.Siswa
 import com.gas.pam_p14.repositori.RepositorySiswa
 import com.gas.pam_p14.view.route.DestinasiDetail
+import kotlinx.coroutines.launch
+import java.io.IOException
 
 
 sealed interface StatusUIDetail {
@@ -29,3 +32,17 @@ class DetailViewModel(
     init {
         getSatuSiswa()
     }
+
+    fun getSatuSiswa() {
+        viewModelScope.launch {
+            statusUIDetail = StatusUIDetail.Loading
+            statusUIDetail = try {
+                StatusUIDetail.Success(satusiswa = repositorySiswa.getSatuSiswa(idSiswa))
+            } catch (e: IOException) {
+                StatusUIDetail.Error
+            } catch (e: Exception) {
+                StatusUIDetail.Error
+            }
+        }
+    }
+}
